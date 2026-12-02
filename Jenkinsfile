@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code checked out from GitHub'
+                echo 'Source code checked out'
             }
         }
 
@@ -30,6 +30,12 @@ pipeline {
                 sh 'mvn package'
             }
         }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
     }
 
     post {
@@ -37,7 +43,7 @@ pipeline {
             echo 'BUILD SUCCESSFUL!'
         }
         failure {
-            echo 'BUILD FAILED. Check Console Output.'
+            echo 'BUILD FAILED!'
         }
     }
 }
