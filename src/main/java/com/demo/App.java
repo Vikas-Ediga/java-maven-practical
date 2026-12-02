@@ -1,13 +1,13 @@
-package com.demo
+package com.demo;
 
 public class App {
 
-   public static void main(String[] args) {
+    public static void main(String[] args) {
 
-       System.out.println("HEllo from jenkins CI/CD");
-   }
+        System.out.println("Hello from Jenkins CI/CD");
+    }
 
-   public int add(int a,int b) {
-      return a + b;
-   }
+    public int add(int a, int b) {
+        return a + b;
+    }
 }
